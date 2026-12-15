@@ -52,18 +52,15 @@ jobs:
     - name: Setup Android SDK
       uses: android-actions/setup-android@v4
 
-    - name: Spoof package identifiers
+    - name: Package identifiers
       run: |
-        WORD1="com"
-        WORD2="android"
-        WORD3=$(LC_ALL=C tr -dc 'a-z' </dev/urandom 2>/dev/null | head -c6)
         echo "KSU_NAME=KSU mod" >> "$GITHUB_ENV"
-        echo "KSU_PACKAGE_NAME=$WORD1.$WORD2.$WORD3" >> "$GITHUB_ENV"
+        echo "KSU_PACKAGE_NAME=com.android.domusk" >> "$GITHUB_ENV"
 
     - name: Inject dynamic version
       id: version
       run: |
-        VERSION_NAME="v3.3.1-${{ github.run_number }}"
+        VERSION_NAME="v3.3.2-${{ github.run_number }}"
         echo "VERSION_NAME=$VERSION_NAME" >> "$GITHUB_ENV"
 
     - name: Build ksud
